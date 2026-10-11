@@ -1,0 +1,5 @@
+# Gegenereerde bestanden (bevatten serienummers en MAC-adressen)
+output/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
