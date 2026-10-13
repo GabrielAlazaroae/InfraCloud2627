@@ -1,0 +1,15 @@
+{
+  "computernaam": "MacBooks-Gabriel",
+  "computermodel": "Mac16,12",
+  "serienummer": "J4XK6CMQHW",
+  "processor": "Apple M4",
+  "cpu_cores": 10,
+  "cpu_max_mhz": null,
+  "ram_gb": 16.0,
+  "fs_type": "apfs",
+  "opslag_gb": 228.3,
+  "mac": "BE:96:5B:28:9A:5F",
+  "ipv4": "192.168.0.134",
+  "ipv6": "2a02:1811:4d02:a00:1c88:996b:4c7a:6170",
+  "ipv6_linklocal": "fe80::56:54fc:fd88:e4f0"
+}
