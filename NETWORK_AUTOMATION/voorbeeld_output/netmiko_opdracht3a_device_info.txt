@@ -1,0 +1,10 @@
+Device Information
+------------------
+Hostname: CSR1kv
+Model: Cisco CSR1000V
+Serial Number: 9WNOP3J2IBI
+
+Software Information
+--------------------
+IOS Version: IOS-XE 16.09.05
+System Uptime: 20 hours, 34 minutes

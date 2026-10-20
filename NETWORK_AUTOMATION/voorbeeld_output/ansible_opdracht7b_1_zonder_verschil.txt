@@ -1,0 +1,35 @@
+PLAY [Save current running-config as baseline] ******************************************
+
+TASK [Get running-config] ***************************************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+ok: [CSR1kv]
+
+TASK [Save baseline] ********************************************************************
+ok: [CSR1kv -> localhost]
+
+PLAY RECAP ******************************************************************************
+CSR1kv                     : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+PLAY [Compare current IOS-XE configuration with baseline] **********************
+
+TASK [Get running-config] ******************************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+ok: [CSR1kv]
+
+TASK [Load baseline config] ****************************************************
+ok: [CSR1kv]
+
+TASK [Compare configurations] **************************************************
+ok: [CSR1kv -> localhost]
+
+TASK [Save diff to file] *******************************************************
+ok: [CSR1kv -> localhost]
+
+TASK [Show diff] ***************************************************************
+ok: [CSR1kv] => {
+    "diff_result.diff_text": ""
+}
+
+PLAY RECAP *********************************************************************
+CSR1kv                     : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

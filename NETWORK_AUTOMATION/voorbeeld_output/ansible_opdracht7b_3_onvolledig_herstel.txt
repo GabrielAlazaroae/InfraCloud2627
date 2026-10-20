@@ -1,0 +1,49 @@
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: To ensure idempotency and correct diff the input configuration lines should
+be similar to how they appear if present in the running configuration on device
+CSR1kv | CHANGED => {
+    "banners": {},
+    "changed": true,
+    "commands": [
+        "interface Loopback1111",
+        "no description"
+    ],
+    "updates": [
+        "interface Loopback1111",
+        "no description"
+    ]
+}
+
+PLAY [Compare current IOS-XE configuration with baseline] **********************
+
+TASK [Get running-config] ******************************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+ok: [CSR1kv]
+
+TASK [Load baseline config] ****************************************************
+ok: [CSR1kv]
+
+TASK [Compare configurations] **************************************************
+--- before
++++ after
+@@ -58,7 +58,6 @@
+ username cisco privilege 15 password 7 104D000A061843595F45
+ redundancy
+ interface Loopback1111
+- description Loopback interface 1111 created with Ansible
+  ip address 10.10.11.11 255.255.255.255
+ interface GigabitEthernet1
+  description IPv6 ADDRESS FROM ANSIBLE
+
+changed: [CSR1kv -> localhost]
+
+TASK [Save diff to file] *******************************************************
+changed: [CSR1kv -> localhost]
+
+TASK [Show diff] ***************************************************************
+ok: [CSR1kv] => {
+    "diff_result.diff_text": "--- before\n+++ after\n@@ -58,7 +58,6 @@\n username cisco privilege 15 password 7 104D000A061843595F45\n redundancy\n interface Loopback1111\n- description Loopback interface 1111 created with Ansible\n  ip address 10.10.11.11 255.255.255.255\n interface GigabitEthernet1\n  description IPv6 ADDRESS FROM ANSIBLE\n\n"
+}
+
+PLAY RECAP *********************************************************************
+CSR1kv                     : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

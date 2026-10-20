@@ -1,0 +1,26 @@
+---
+- name: Configure loopback interface on CSR1Kv
+  hosts: routers
+  gather_facts: no
+  connection: network_cli
+  tasks:
+    - name: Add loopback interface
+      cisco.ios.ios_config:
+        lines:
+          - interface Loopback12
+          - ip address 10.12.0.2 255.255.255.0
+      register: result
+
+    - name: Display result
+      ansible.builtin.debug:
+        var: result
+
+    - name: Verify loopback interfaces
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief | include Loopback
+      register: verify
+
+    - name: Display verification
+      ansible.builtin.debug:
+        var: verify.stdout_lines

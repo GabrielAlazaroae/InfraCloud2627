@@ -1,0 +1,41 @@
+PLAY [Configure loopback interface] ********************************************
+
+TASK [Remove loopback interface] ***********************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: To ensure idempotency and correct diff the input configuration lines
+should be similar to how they appear if present in the running configuration on
+device
+changed: [CSR1kv]
+
+TASK [Display result of configuration change] **********************************
+ok: [CSR1kv] => {
+    "config_result": {
+        "banners": {},
+        "changed": true,
+        "commands": [
+            "no interface Loopback12"
+        ],
+        "failed": false,
+        "updates": [
+            "no interface Loopback12"
+        ],
+        "warnings": [
+            "To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device"
+        ]
+    }
+}
+
+TASK [Verify loopback interfaces] **********************************************
+ok: [CSR1kv]
+
+TASK [Display result] **********************************************************
+ok: [CSR1kv] => {
+    "result.stdout_lines": [
+        [
+            "Loopback1111           10.10.11.11     YES NVRAM  up                    up"
+        ]
+    ]
+}
+
+PLAY RECAP *********************************************************************
+CSR1kv                     : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

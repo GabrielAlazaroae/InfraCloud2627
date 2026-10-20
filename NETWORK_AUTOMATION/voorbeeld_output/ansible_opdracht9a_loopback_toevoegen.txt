@@ -1,0 +1,44 @@
+PLAY [Configure loopback interface on CSR1Kv] **********************************
+
+TASK [Add loopback interface] **************************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: To ensure idempotency and correct diff the input configuration lines
+should be similar to how they appear if present in the running configuration on
+device
+changed: [CSR1kv]
+
+TASK [Display result] **********************************************************
+ok: [CSR1kv] => {
+    "result": {
+        "banners": {},
+        "changed": true,
+        "commands": [
+            "interface Loopback12",
+            "ip address 10.12.0.2 255.255.255.0"
+        ],
+        "failed": false,
+        "updates": [
+            "interface Loopback12",
+            "ip address 10.12.0.2 255.255.255.0"
+        ],
+        "warnings": [
+            "To ensure idempotency and correct diff the input configuration lines should be similar to how they appear if present in the running configuration on device"
+        ]
+    }
+}
+
+TASK [Verify loopback interfaces] **********************************************
+ok: [CSR1kv]
+
+TASK [Display verification] ****************************************************
+ok: [CSR1kv] => {
+    "verify.stdout_lines": [
+        [
+            "Loopback12             10.12.0.2       YES manual up                    up      ",
+            "Loopback1111           10.10.11.11     YES NVRAM  up                    up"
+        ]
+    ]
+}
+
+PLAY RECAP *********************************************************************
+CSR1kv                     : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

@@ -1,0 +1,19 @@
+PLAY [IP interfaces] ***********************************************************
+
+TASK [Gather information about IP interfaces] **********************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+ok: [CSR1kv]
+
+TASK [Display IP interface information] ****************************************
+ok: [CSR1kv] => {
+    "interface_info.stdout_lines": [
+        [
+            "Interface              IP-Address      OK? Method Status                Protocol",
+            "GigabitEthernet1       10.0.2.15       YES DHCP   up                    up      ",
+            "Loopback1111           10.10.11.11     YES NVRAM  up                    up"
+        ]
+    ]
+}
+
+PLAY RECAP *********************************************************************
+CSR1kv                     : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

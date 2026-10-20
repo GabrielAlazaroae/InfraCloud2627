@@ -1,0 +1,3 @@
+Connection Version Mode  Encryption  Hmac	   State	        Username
+0          2.0     IN   aes128-ctr  hmac-sha2-256 Session started       cisco
+0          2.0     OUT  aes128-ctr  hmac-sha2-256 Session started       cisco

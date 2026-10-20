@@ -1,0 +1,6 @@
+Device Information
+------------------
+Hostname: CSR1kv
+Model: Cisco CSR1000V
+Serial Number: 9WNOP3J2IBI
+IOS Version: IOS-XE 16.09.05

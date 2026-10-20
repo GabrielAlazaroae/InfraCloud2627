@@ -1,0 +1,17 @@
+---
+- name: Save current running-config as baseline
+  hosts: routers
+  gather_facts: no
+  connection: network_cli
+  tasks:
+    - name: Get running-config
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: running
+
+    - name: Save baseline
+      ansible.builtin.copy:
+        content: "{{ running.stdout[0] }}"
+        dest: "baselines/{{ inventory_hostname }}-baseline.conf"
+      delegate_to: localhost

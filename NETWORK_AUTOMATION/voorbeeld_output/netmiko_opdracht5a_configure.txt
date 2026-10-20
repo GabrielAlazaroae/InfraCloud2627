@@ -1,0 +1,10 @@
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+CSR1kv(config)#service password-encryption
+CSR1kv(config)#banner motd #Unauthorized access is prohibited#
+CSR1kv(config)#end
+CSR1kv#
+write mem
+Building configuration...
+[OK]
+CSR1kv#

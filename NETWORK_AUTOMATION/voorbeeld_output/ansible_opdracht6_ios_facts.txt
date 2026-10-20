@@ -1,0 +1,13 @@
+PLAY [Collect selected facts from IOS XE device] ********************************************************************
+
+TASK [Get hardware and interfaces only] *****************************************************************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+ok: [CSR1kv]
+
+TASK [Save facts to file] *******************************************************************************************
+changed: [CSR1kv]
+
+PLAY RECAP **********************************************************************************************************
+CSR1kv                     : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+CSR1kv-facts.json

@@ -1,0 +1,5 @@
+OK  service password-encryption
+OK  banner motd
+
+service password-encryption
+banner motd ^CUnauthorized access is prohibited^C
