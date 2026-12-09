@@ -37,6 +37,8 @@ fi
 
 echo "4. Docker-service activeren en starten..."
 sudo systemctl enable --now docker
+# gebruiker in de docker-groep: daarna werkt "docker ps" zonder sudo (na opnieuw inloggen)
+sudo usermod -aG docker "$USER"
 
 echo "5. Werking van Docker controleren..."
 sudo docker info >/dev/null && echo "   docker info OK"
