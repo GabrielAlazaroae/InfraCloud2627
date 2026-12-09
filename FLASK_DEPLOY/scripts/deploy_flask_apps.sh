@@ -1,0 +1,41 @@
+#!/bin/bash
+# Deployment-script: draait OP de Linux-server (gestart vanuit de LABVM via deploy_from_labvm.sh).
+# Stopt de oude versie, haalt de laatste code uit GitHub, doet de prep en start beide apps.
+set -e
+
+REPO_URL="${REPO_URL:-https://github.com/GabrielAlazaroae/InfraCloud2627.git}"
+BASE="$HOME/flask_apps"
+REPO="$BASE/repo"
+APPS="flask_app flask_app_login"
+export OFFLINE_DIR="${OFFLINE_DIR:-}"
+
+mkdir -p "$BASE"
+
+echo "Oude versie stoppen..."
+for app in $APPS; do
+  [ -f "$BASE/$app.pid" ] && kill "$(cat "$BASE/$app.pid")" 2>/dev/null || true
+done
+
+echo "Laatste versie downloaden uit GitHub..."
+rm -rf "$REPO"          # map van een vorige deployment weghalen
+git clone "$REPO_URL" "$REPO"
+
+echo "Prep-script uitvoeren..."
+bash "$REPO/FLASK_DEPLOY/scripts/prep_flask_apps.sh"
+
+# geheime sleutel voor de sessies van app 2 (blijft bewaard tussen deployments)
+[ -f "$BASE/secret.key" ] || openssl rand -hex 32 > "$BASE/secret.key"
+export FLASK_SECRET_KEY="$(cat "$BASE/secret.key")"
+
+echo "Database van app 2 vullen (seed)..."
+(cd "$REPO/FLASK_DEPLOY/apps/flask_app_login" && "$BASE/.flask_app_login_venv/bin/python" seed.py)
+
+echo "Applicaties starten..."
+for app in $APPS; do
+  cd "$REPO/FLASK_DEPLOY/apps/$app"
+  nohup "$BASE/.${app}_venv/bin/python" "$app.py" > "$BASE/$app.log" 2>&1 < /dev/null &
+  echo $! > "$BASE/$app.pid"
+done
+sleep 2
+echo "Deployment klaar."
+for app in $APPS; do echo "  $app: PID $(cat "$BASE/$app.pid"), log $BASE/$app.log"; done

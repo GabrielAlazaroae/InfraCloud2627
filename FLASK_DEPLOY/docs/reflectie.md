@@ -20,7 +20,7 @@
 **Venv-aanpak (ochtend):**
 - `python3` en `python3-venv` om de virtuele omgeving aan te maken.
 - `git` om de code van GitHub te clonen.
-- `systemd` om de Flask-apps als services te starten en automatisch te herstarten (Ubuntu 24.04 gebruikt dit standaard).
+- `nohup` (standaard aanwezig) om de Flask-apps in de achtergrond te laten draaien na het sluiten van de SSH-sessie.
 - `pip` binnen de venv om de Python-dependencies te installeren.
 
 **Docker-aanpak (middag):**
@@ -44,7 +44,7 @@ Voor `flask_app_login` op HTTPS-poort 5555 is de NAT één-op-één (5555 naar 5
 
 ## 5. Meest geschikte methode voor meerdere applicaties op meerdere servers
 
-- Voor een klein aantal servers is handmatig deployen met een script en systemd (zoals in de ochtend) werkbaar, maar het schaalt slecht: elke server moet apart worden ingesteld en bijgehouden.
+- Voor een klein aantal servers is handmatig deployen met een script en nohup (zoals in de ochtend) werkbaar, maar het schaalt slecht: elke server moet apart worden ingesteld en bijgehouden.
 - **Ansible** automatiseert de configuratie van meerdere servers vanuit één inventory-bestand. Het is idempotent en geschikt voor het inrichten van servers en het uitrollen van services.
 - **CI/CD** (bijvoorbeeld GitHub Actions) bouwt en test de code automatisch bij elke push en rolt de nieuwe versie uit. Dit voorkomt handmatige fouten bij het deployen.
 - **Containers met orchestration** (bijvoorbeeld Docker Swarm of Kubernetes) zijn het meest geschikt voor veel applicaties op veel servers. De orchestrator verdeelt de containers over de servers, herstart ze bij fouten en beheert poorten en updates.

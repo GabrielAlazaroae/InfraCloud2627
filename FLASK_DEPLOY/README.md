@@ -1,7 +1,7 @@
 # Geautomatiseerde deployment van Flask-applicaties
 
 ## Doel
-Twee Flask-apps vanuit GitHub uitrollen op een Ubuntu 24.04 server in een CML-netwerk, met een Python-venv en systemd (dus geen Docker; dat komt in de namiddag).
+Twee Flask-apps vanuit GitHub uitrollen op een Ubuntu 24.04 server in een CML-netwerk, met een Python-venv en `nohup` (dus geen Docker; dat komt in de namiddag).
 
 ## Omgeving (CML-lab van de les)
 Lab: `ThousandEyes_Splunk_CML_Direct_Access_123_PHASE1.yaml` (importeren in CML Free of CML Sandbox).
@@ -13,14 +13,15 @@ Lab: `ThousandEyes_Splunk_CML_Direct_Access_123_PHASE1.yaml` (importeren in CML 
   `router-1` (hier `10.10.20.150`) en zoek de echte gateway via ARP. Zie `network/README.md`.
 
 Let op: deze opdracht staat in de submap `FLASK_DEPLOY/` van de GitHub-repo (naast `SISINFO/` en `NETWORK_AUTOMATION/`).
-Op de server staat de hele repo in `/opt/flask-apps/repo`; de scripts draaien vanuit `/opt/flask-apps/repo/FLASK_DEPLOY`.
+Op de server staat de hele repo in `~/flask_apps/repo`; de venvs staan ernaast (`~/flask_apps/.<app>_venv`), buiten de repository.
 
 ## Structuur
 ```
 apps/flask_app/          app 1: microweb (poort 5050)
 apps/flask_app_login/    app 2: login (HTTPS, poort 5555; USE_TLS=0 voor HTTP)
-scripts/prepare.sh       draait OP de server: venv, pip, seed, geheime sleutel, systemd
-scripts/deploy.sh        draait op LABVM/Mac: code naar de server + prepare.sh starten
+scripts/prep_flask_apps.sh    draait OP de server: pakketten, folders, venv per app, pip install
+scripts/deploy_flask_apps.sh  draait OP de server: oude versie stoppen, git clone, prep, seed, nohup start (PID + log)
+scripts/deploy_from_labvm.sh  draait op LABVM/Mac: voert deploy_flask_apps.sh uit op de server via SSH
 scripts/test.sh          end-to-end tests met curl
 scripts/config.env.example  kopieer naar config.env (staat in .gitignore)
 network/                 router-config.txt + uitleg NAT/topologie
@@ -31,9 +32,9 @@ network/                 router-config.txt + uitleg NAT/topologie
 |---|---|---|
 | 1 | Voorbereiding LABVM (ssh, git, evt. sshpass/rsync) | hieronder |
 | 2 | GitHub-repo voorbereiden | `apps/`, `.gitignore` |
-| 3 | Preparation script | `scripts/prepare.sh` |
+| 3 | Preparation script | `scripts/prep_flask_apps.sh` |
 | 4 | Netwerkinfrastructuur | `network/` |
-| 5 | Deployment automatiseren | `scripts/deploy.sh` |
+| 5 | Deployment automatiseren | `scripts/deploy_from_labvm.sh` |
 | 6 | End-to-end testing | `scripts/test.sh` |
 
 ## Stap voor stap
@@ -48,19 +49,18 @@ git add . && git commit -m "Flask deploy" && git remote add origin <URL> && git 
 
 # 5. Deploy
 cp scripts/config.env.example scripts/config.env   # vul REPO_URL, SERVER_HOST, SSH_PORT, SSH_USER in
-./scripts/deploy.sh
+./scripts/deploy_from_labvm.sh
 
 # 6. Testen (extern: 8050 -> app 1, 5555 -> app 2)
 ./scripts/test.sh 10.10.20.150
 ```
-`prepare.sh` kun je ook rechtstreeks op de server draaien: `sudo ./scripts/prepare.sh`. Opnieuw draaien is veilig.
+`prep_flask_apps.sh` en `deploy_flask_apps.sh` kun je ook rechtstreeks op de server draaien. Opnieuw draaien is veilig (de oude versie wordt eerst gestopt).
 
-Het geheime sleutelbestand `/etc/flask-apps.env` wordt op de server aangemaakt (`openssl rand -hex 32`, chmod 600); er staan geen wachtwoorden in de repo. Voor ssh gebruik je een key of typ je het wachtwoord; `SSHPASS` (met `sshpass`) werkt ook als je die zelf in je shell zet.
+De geheime sleutel voor de sessies staat in `~/flask_apps/secret.key` op de server (`openssl rand -hex 32`); er staan geen wachtwoorden in de repo. Voor ssh gebruik je een key of typ je het wachtwoord; `SSHPASS` (met `sshpass`) werkt ook als je die zelf in je shell zet.
 
 ## Zonder Internet (sandbox)
 GitHub is dan niet bereikbaar, dus `git clone` faalt. Twee opties:
-- `./scripts/deploy.sh --from-local`: rsync de lokale repo naar de server in plaats van git clone.
-- `./scripts/deploy.sh --from-local --offline <map>`: kopieert ook een map met `debs/*.deb` en `wheels/*.whl`. `prepare.sh` installeert de debs met `dpkg -i --force-depends` en pip met `--no-index --find-links`.
+- `./scripts/deploy_from_labvm.sh --offline <map>`: kopieert ook een map met `debs/*.deb` en `wheels/*.whl`. `prep_flask_apps.sh` installeert de debs met `dpkg -i --force-depends` en pip met `--no-index --find-links`.
 
 De mappen maak je vooraf op een machine met Internet (bv. `pip download -r requirements.txt -d wheels/` en `apt-get download python3-venv python3-pip ...`).
 
@@ -70,8 +70,8 @@ De mappen maak je vooraf op een machine met Internet (bv. `pip download -r requi
 ## Bewijs/screenshots
 - [ ] CML-topologie met alle nodes aan
 - [ ] `show running-config` / `show ip nat translations` op router-1
-- [ ] Uitvoer `deploy.sh` (alle stappen)
-- [ ] `systemctl status flask_app flask_app_login` (active running)
+- [ ] Uitvoer `deploy_from_labvm.sh` (alle stappen)
+- [ ] `ss -lntp | grep -E '5050|5555'` en `cat ~/flask_apps/*.pid` (beide apps draaien)
 - [ ] Browser: app 1 via `http://10.10.20.150:8050`
 - [ ] Browser: app 2 via `https://10.10.20.150:5555`
 - [ ] Uitvoer `test.sh` met alle PASS
