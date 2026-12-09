@@ -5,7 +5,7 @@ set -e  # stop zodra een commando faalt
 
 BASE="$HOME/flask_apps"
 REPO_DIR="${REPO_DIR:-$BASE/repo/FLASK_DEPLOY}"   # map met apps/
-OFFLINE_DIR="${OFFLINE_DIR:-$HOME/flask-offline}"   # enkel gebruikt als er geen Internet is
+OFFLINE_DIR="${OFFLINE_DIR:-$REPO_DIR/offline}"   # debs/ en wheels/ zitten in de repo; enkel gebruikt zonder Internet
 APPS="flask_app flask_app_login"
 
 echo "1. Internet controleren..."
