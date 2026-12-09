@@ -36,7 +36,11 @@ sudo docker build --network host -t flask-app-login-image "$APPDIR/flask_app_log
 
 echo "Containers starten met port mapping..."
 sudo docker run -d --name flask-app -p 5050:5050 flask-app-image
-sudo docker run -d --name flask-app-login -p 5555:5555 -v login-data:/data \
+mkdir -p "$HOME/persistent_data"
+sudo docker run -d --name flask-app-login -p 5555:5555 -v "$HOME/persistent_data":/data \
+    -e FLASK_SECRET_KEY="$(cat "$BASE/secret.key")" flask-app-login-image
+# 2e container van dezelfde image, zelfde database via dezelfde map
+sudo docker run -d --name flask-app-login-2 -p 5556:5555 -v "$HOME/persistent_data":/data \
     -e FLASK_SECRET_KEY="$(cat "$BASE/secret.key")" flask-app-login-image
 
 echo "Deployment Docker klaar."
