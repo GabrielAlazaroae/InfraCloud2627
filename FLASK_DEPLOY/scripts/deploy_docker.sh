@@ -25,7 +25,7 @@ bash "$REPO/FLASK_DEPLOY/scripts/prep_docker.sh"
 
 echo "Oude versies stoppen (venv-apps en containers)..."
 for f in "$BASE"/*.pid; do [ -f "$f" ] && kill "$(cat "$f")" 2>/dev/null || true; done
-sudo docker rm -f flask-app flask-app-login 2>/dev/null || true
+sudo docker rm -f flask-app flask-app-login flask-app-login-2 2>/dev/null || true
 
 [ -f "$BASE/secret.key" ] || openssl rand -hex 32 > "$BASE/secret.key"
 
