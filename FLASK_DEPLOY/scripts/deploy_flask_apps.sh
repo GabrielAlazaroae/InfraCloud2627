@@ -9,6 +9,7 @@ REPO="$BASE/repo"
 APPS="flask_app flask_app_login"
 export OFFLINE_DIR="${OFFLINE_DIR:-}"   # leeg = prep gebruikt offline/ uit de repo
 
+cd "$HOME"      # nooit in een map blijven staan die we aanpassen
 mkdir -p "$BASE"
 
 echo "Oude versie stoppen..."
@@ -23,8 +24,14 @@ if ! getent hosts github.com >/dev/null && [ -n "${GITHUB_IP:-}" ]; then
 fi
 
 echo "Laatste versie downloaden uit GitHub..."
-rm -rf "$REPO"          # map van een vorige deployment weghalen
-git clone "$REPO_URL" "$REPO"
+if [ -d "$REPO/.git" ]; then
+  # repo bestaat al (bv. voor de eerste keer zelf gekloond): bijwerken naar de laatste versie
+  git -C "$REPO" fetch -q origin
+  git -C "$REPO" reset -q --hard origin/main
+else
+  rm -rf "$REPO"
+  git clone "$REPO_URL" "$REPO"
+fi
 
 echo "Prep-script uitvoeren..."
 bash "$REPO/FLASK_DEPLOY/scripts/prep_flask_apps.sh"
