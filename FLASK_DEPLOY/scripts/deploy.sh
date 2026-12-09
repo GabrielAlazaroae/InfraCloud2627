@@ -36,6 +36,7 @@ echo "[2/4] Code op de server zetten"
 if [ "$FROM_LOCAL" = 1 ]; then
   # zonder Internet: rsync met ssh (rsync moet op beide kanten bestaan)
   run "command -v rsync >/dev/null || sudo apt-get install -y rsync" || true
+  run "mkdir -p $APP_ROOT"   # rsync maakt enkel de laatste map aan, niet de tussenliggende
   $PRE rsync -az --delete --exclude .git --exclude venv --exclude '__pycache__' --exclude '*.db' \
     --exclude config.env -e "ssh $SSH_OPTS -p $SSH_PORT" ../ "$TARGET:$APP_ROOT/"
 else
