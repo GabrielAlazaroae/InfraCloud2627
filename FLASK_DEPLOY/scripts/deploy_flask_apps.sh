@@ -1,6 +1,6 @@
 #!/bin/bash
-# Deployment-script: draait OP de Linux-server (gestart vanuit de LABVM via deploy_from_labvm.sh).
-# Stopt de oude versie, haalt de laatste code uit GitHub, doet de prep en start beide apps.
+# Deployment-script: draait OP de Linux-server (direct of vanuit de LABVM via deploy_from_labvm.sh).
+# Eén bestand is genoeg: het kloont zelf de GitHub-repo, doet de prep en start beide apps.
 set -e
 
 REPO_URL="${REPO_URL:-https://github.com/GabrielAlazaroae/InfraCloud2627.git}"
@@ -17,8 +17,9 @@ for app in $APPS; do
   [ -f "$BASE/$app.pid" ] && kill "$(cat "$BASE/$app.pid")" 2>/dev/null || true
 done
 
-# sandbox zonder DNS: github.com toevoegen aan /etc/hosts (IP wordt meegegeven door deploy_from_labvm.sh)
-if ! getent hosts github.com >/dev/null && [ -n "${GITHUB_IP:-}" ]; then
+# sandbox zonder DNS: github.com toevoegen aan /etc/hosts (IP kan overschreven worden met GITHUB_IP=...)
+GITHUB_IP="${GITHUB_IP:-140.82.121.3}"
+if ! getent hosts github.com >/dev/null; then
   echo "DNS lost github.com niet op: hosts-regel toevoegen ($GITHUB_IP)"
   echo "$GITHUB_IP github.com" | sudo tee -a /etc/hosts >/dev/null
 fi
