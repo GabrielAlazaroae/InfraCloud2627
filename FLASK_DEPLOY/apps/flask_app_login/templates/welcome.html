@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}{% block h1 %}Welcome, {{ user.username }}{% endblock %}
+{% block body %}
+<table>
+<tr><th>username</th><td>{{ user.username }}</td></tr>
+<tr><th>account_created</th><td>{{ user.account_created }}</td></tr>
+<tr><th>last_login</th><td>{{ user.last_login }}</td></tr>
+<tr><th>num_logins</th><td>{{ user.num_logins }}</td></tr>
+</table>
+<p><a href="{{ url_for('change_password_page') }}">Change password</a></p>
+<form method="post" action="{{ url_for('logout') }}"><button>Log out</button></form>
+{% endblock %}

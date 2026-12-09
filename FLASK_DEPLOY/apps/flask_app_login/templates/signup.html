@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Sign up{% endblock %}{% block h1 %}Create account{% endblock %}
+{% block body %}
+<form method="post" action="{{ url_for('signup_page') }}">
+<label>Username <input name="username" value="{{ username or '' }}" required autofocus></label>
+<label>Password <input name="password" type="password" required></label>
+<label>Repeat password <input name="password2" type="password" required></label>
+<button>Sign up</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login_page') }}">Log in</a></p>
+{% endblock %}

@@ -1,0 +1,7 @@
+body{font-family:system-ui,sans-serif;background:#f3f4f6;margin:0}
+main{max-width:360px;margin:10vh auto;background:#fff;padding:2rem;border-radius:8px;box-shadow:0 2px 8px #0002}
+label{display:block;margin:.8rem 0 .2rem}
+input{width:100%;padding:.5rem;box-sizing:border-box}
+button{margin-top:1rem;padding:.5rem 1rem}
+.error{color:#b00020}.info{color:#0a7a30}
+table{width:100%}th{text-align:left}
