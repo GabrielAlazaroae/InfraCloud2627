@@ -6,7 +6,8 @@ app = Flask(__name__)
 # Secret key for the session cookie: from env, else random per start
 # (random fallback means sessions are lost on restart / differ per worker).
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
-DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "login.db")
+# DB_PATH (bv. een gedeeld Docker-volume) of, als die ontbreekt, login.db naast dit bestand
+DB = os.environ.get("DB_PATH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "login.db")
 
 
 def db():
