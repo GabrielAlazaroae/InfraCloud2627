@@ -11,7 +11,7 @@ cd "$HOME"
 mkdir -p "$BASE"
 
 # CML-sandbox zonder DNS: GitHub via vast IP
-getent hosts github.com >/dev/null || echo "140.82.121.3 github.com" | sudo tee -a /etc/hosts >/dev/null
+timeout 5 getent hosts github.com >/dev/null || echo "140.82.121.3 github.com" | sudo tee -a /etc/hosts >/dev/null
 
 echo "Laatste versie downloaden uit GitHub..."
 if [ -d "$REPO/.git" ]; then
