@@ -16,6 +16,12 @@ for app in $APPS; do
   [ -f "$BASE/$app.pid" ] && kill "$(cat "$BASE/$app.pid")" 2>/dev/null || true
 done
 
+# sandbox zonder DNS: github.com toevoegen aan /etc/hosts (IP wordt meegegeven door deploy_from_labvm.sh)
+if ! getent hosts github.com >/dev/null && [ -n "${GITHUB_IP:-}" ]; then
+  echo "DNS lost github.com niet op: hosts-regel toevoegen ($GITHUB_IP)"
+  echo "$GITHUB_IP github.com" | sudo tee -a /etc/hosts >/dev/null
+fi
+
 echo "Laatste versie downloaden uit GitHub..."
 rm -rf "$REPO"          # map van een vorige deployment weghalen
 git clone "$REPO_URL" "$REPO"

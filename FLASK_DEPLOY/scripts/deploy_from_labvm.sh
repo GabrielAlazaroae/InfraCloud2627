@@ -9,7 +9,8 @@ SSH_PORT="${SSH_PORT:-22}"
 PRE=""; [ -n "${SSHPASS:-}" ] && command -v sshpass >/dev/null && PRE="sshpass -e"
 SSH_OPTS="-o StrictHostKeyChecking=accept-new"
 TARGET="$SSH_USER@$SERVER_HOST"
-ENVVARS="REPO_URL='$REPO_URL'"
+GITHUB_IP="$(python3 -c "import socket;print(socket.gethostbyname('github.com'))" 2>/dev/null || true)"
+ENVVARS="REPO_URL='$REPO_URL' GITHUB_IP='$GITHUB_IP'"
 
 if [ "${1:-}" = "--offline" ]; then
   echo "Offline map kopieren naar de server..."
