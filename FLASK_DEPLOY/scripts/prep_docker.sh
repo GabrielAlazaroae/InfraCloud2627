@@ -12,7 +12,7 @@ echo "1. Folders maken..."
 mkdir -p "$BASE"
 
 echo "2. Namen voor apt en Docker Hub (enkel nodig als DNS geblokkeerd is)..."
-if timeout 5 getent hosts archive.ubuntu.com >/dev/null; then
+if timeout 5 getent hosts example.com >/dev/null; then
   echo "   DNS werkt, niets nodig"
 else
   echo "   DNS werkt niet: vaste IP-adressen in /etc/hosts"
