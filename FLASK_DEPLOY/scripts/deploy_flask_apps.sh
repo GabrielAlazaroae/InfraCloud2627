@@ -7,7 +7,7 @@ REPO_URL="${REPO_URL:-https://github.com/GabrielAlazaroae/InfraCloud2627.git}"
 BASE="$HOME/flask_apps"
 REPO="$BASE/repo"
 APPS="flask_app flask_app_login"
-export OFFLINE_DIR="${OFFLINE_DIR:-}"
+export OFFLINE_DIR="${OFFLINE_DIR:-$HOME/flask-offline}"
 
 mkdir -p "$BASE"
 
