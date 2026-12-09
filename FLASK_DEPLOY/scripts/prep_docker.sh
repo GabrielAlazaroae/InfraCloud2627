@@ -21,6 +21,7 @@ else
   add_host 3.214.189.82 registry-1.docker.io
   add_host 172.64.144.78 auth.docker.io
   add_host 104.16.101.215 production.cloudflare.docker.com
+  add_host 13.224.230.77 production.cloudfront.docker.com
   add_host 151.101.128.223 pypi.org
   add_host 151.101.192.223 files.pythonhosted.org
 fi
